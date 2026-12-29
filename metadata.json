@@ -1,0 +1,7 @@
+{
+  "name": "AZORA Digital Studio",
+  "description": "استوديو رقمي لتصميم وبناء مواقع الويب من الصفر بهوية مستقلة وتجربة مصممة خصيصًا للأنشطة التجارية في المملكة العربية السعودية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

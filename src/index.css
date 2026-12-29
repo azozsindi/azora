@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Core 3-Color Palette — AZORA Primary Blue, Soft White & Secondary Black */
+    --bg-primary: #0B0D12;
+    --bg-secondary: #11141B;
+    --bg-card: #171A22;
+    --bg-card-hover: #1D212B;
+
+    /* High-Contrast Accessible Primary Blue Accents (WCAG AA Verified) */
+    --accent-blue: #3B82F6;          /* Brand accents, logo dot, borders, highlights */
+    --accent-blue-btn: #2563EB;      /* White text on #2563EB = 5.17:1 WCAG AA */
+    --accent-blue-btn-hover: #1D4ED8;/* White text on #1D4ED8 = 6.70:1 WCAG AA */
+    --accent-blue-text: #60A5FA;     /* #60A5FA on #171A22 = 6.77:1 WCAG AA */
+
+    /* Soft White Text Hierarchy (WCAG AA >= 4.5:1) */
+    --text-primary: #F8FAFC;         /* 18.7:1 on #0B0D12 */
+    --text-secondary: #CBD5E1;       /* 11.6:1 on #171A22 */
+    --text-muted: #94A3B8;           /* 6.4:1 on #171A22 */
+
+    /* Hairline Soft-White Borders & Radii (8pt System) */
+    --border-subtle: rgba(248, 250, 252, 0.08);
+    --border-default: rgba(248, 250, 252, 0.12);
+    --border-strong: rgba(248, 250, 252, 0.22);
+
+    --radius-control: 0.75rem;       /* 12px */
+    --radius-card: 1rem;             /* 16px */
+    --radius-panel: 1.5rem;          /* 24px */
+
+    /* Soft Single-Elevation Shadows */
+    --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --shadow-cta: 0 10px 24px -8px rgba(37, 99, 235, 0.38);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+    text-size-adjust: 100%;
+  }
+
+  [dir="ltr"] {
+    font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  /* Universal Keyboard Focus Indicator (WCAG AA) */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #60A5FA;
+    outline-offset: 2px;
+  }
+
+  /* Respect Reduced Motion Preferences Globally */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232836;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Subtle design system elevation utilities */
+.azora-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.azora-card-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.azora-card-interactive:hover {
+  border-color: rgba(59, 130, 246, 0.42);
+  transform: translateY(-2px);
+}
+
+/* Code scanline effect for cinematic intro */
+.scanlines {
+  background: linear-gradient(
+      rgba(11, 13, 18, 0) 50%,
+      rgba(11, 13, 18, 0.4) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.03),
+      rgba(11, 13, 18, 0.02),
+      rgba(59, 130, 246, 0.03)
+    );
+  background-size: 100% 3px, 6px 100%;
+}
+
+/* Hide scrollbars cleanly where horizontal scrolling is intentional */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Blinking typing caret for intro code line (GPU opacity-only) */
+@keyframes azora-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.azora-caret {
+  animation: azora-caret-blink 0.9s step-end infinite;
+}
